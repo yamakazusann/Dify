@@ -1,0 +1,10 @@
+pip install pyyaml
+
+irm https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install.ps1 | iex
+& "$env:LOCALAPPDATA\difyctl\bin\difyctl.exe" login --server https://社内DifyのURL
+を実行
+
+~/.local/bin/difyctl login --server https://cloud.dify.ai
+
+
+python sync_a_to_b.py
