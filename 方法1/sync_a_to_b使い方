@@ -5,6 +5,6 @@ irm https://raw.githubusercontent.com/langgenius/dify/main/cli/scripts/install.p
 を実行
 
 ~/.local/bin/difyctl login --server https://cloud.dify.ai
-
+1. 社内URL（ベースURL）の確認方法社内Dify（どのページでも可）を開き、ブラウザ上部のアドレスバーを見ます。/apps や /app/... より前にある http://（または https://）からドメイン名・ポート番号まで がベースURLです（末尾の / は付けません）。アドレスバーの表示例指定する社内URL（ベースURL）[https://dify.company.co.jp/apps](https://dify.company.co.jp/apps)[https://dify.company.co.jp](https://dify.company.co.jp)[http://192.168.10.50:8080/app/491afed7-.../workflow](http://192.168.10.50:8080/app/491afed7-.../workflow)[http://192.168.10.50:8080](http://192.168.10.50:8080)※sync_a_to_b.py に設定する APP_A_ID・APP_B_ID も、同じアドレスバーの /app/ と /workflow の間にある英数字（UUID）をそのままコピーして使います。2. バージョンの確認方法社内Dify画面の右上端にあるアカウントアイコン（自分の名前の頭文字や丸アイコン。「プラグイン」の右隣）をクリックします。開いたメニュー内の 「Difyについて」（英語表示なら About）の右横に、1.20.0 のようなバージョン番号が表示されます。確認した番号に応じて、会社PCでの進め方が決まります。最新（1.21.0）と同じ場合：バージョン指定なしでそのまま install.ps1 を実行できます。1.18.0 以上で最新より古い場合（例：1.20.0）：PowerShellの1行目に $env:DIFY_VERSION="1.20.0" を追加してサーバーとバージョンを揃えます。1.17.x 以前の場合：difyctl のフロー同期に未対応のため、ファイル変換方式（make_preview_dsl.py）を使います。
 
 python sync_a_to_b.py
